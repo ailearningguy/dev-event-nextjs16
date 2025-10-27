@@ -28,14 +28,11 @@ const bookingSchema = new Schema<IBooking>(
 );
 
 // Pre-save hook to verify that the referenced eventId exists
-bookingSchema.pre<IBooking>("save", async function (next) {
+bookingSchema.pre<IBooking>("save", async function () {
   if (this.isNew) {
-    const eventExists = await Event.findById(this.eventId);
-    if (!eventExists) {
-      throw new Error("Event not found");
-    }
+    const exists = await Event.exists({ _id: this.eventId });
+    if (!exists) throw new Error("Event not found");
   }
-  next();
 });
 
 // Add an index on eventId for faster queries
