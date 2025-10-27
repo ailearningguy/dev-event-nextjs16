@@ -33,6 +33,13 @@ if (!cached) {
   };
 }
 
+/**
+ * Get or establish a cached Mongoose connection to the configured MongoDB URI.
+ *
+ * Reuses an existing cached connection when available; otherwise establishes a new connection and caches it for subsequent calls.
+ *
+ * @returns The established Mongoose connection
+ */
 async function connectDB() {
   // If a connection is already cached, use it
   if (cached.conn) {
